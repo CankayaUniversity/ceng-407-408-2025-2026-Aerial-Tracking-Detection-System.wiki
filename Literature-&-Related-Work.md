@@ -120,6 +120,67 @@ The IoU cost, and Appearance cost are combined (often weighted) to form the fina
  
 
 ---
+
+# Related Works
+
+The field of Anti-UAV tracking faces unique challenges, primarily due to the small size and high speed of drones, complex backgrounds, and often relying on Thermal Infrared (TIR) images for all-weather operation. The current leading tracking methods mainly rely on deep learning, particularly the Siamese network architecture.
+
+## SiamDT (Siamese Drone Tracker)
+
+SiamDT, a prominent method introduced as part of the Anti-UAV410 benchmark dataset, addresses the issue of tracking tiny drones against highly cluttered and dynamic backgrounds, especially in Thermal Infrared videos.[11]
+
+- **Core Approach:** SiamDT utilizes a multi-branch Siamese architecture that performs dual-semantic feature extraction. This means the network is highly effective at distinguishing the drone target from similar objects or general background interference.
+- **Key Advantage:** It offers superior performance and high tracking accuracy on small targets and in complex outdoor scenes, making it a powerful reference for anti-drone systems.
+- **Relevance to Our Project:** While SiamDT provides exceptional accuracy, the complexity of its design (involving components like DS-RPN and VR-CNN) often results in a high computational cost. This highlights the necessity for our project to investigate the trade-off between the high accuracy of such complex models and the need for real-time performance using more hardware-efficient models like YOLO-based structures.
+
+---
+
+## FocusTrack
+
+FocusTrack presents a different approach, moving away from global scanning methods to prioritize computational efficiency without sacrificing much accuracy. The goal of this algorithm is to keep the drone effectively focused within the field of view, making it a strong candidate for real-world deployment[12].
+
+- **Core Approach:** FocusTrack is structured as a self-adaptive local sampling algorithm. Instead of searching the entire frame (like global trackers), it focuses its search area and uses strategies to adapt this area based on the drone's movement and position.
+- **Key Advantage:** By using an Adaptive Search Region Adjustment (SRA) strategy, FocusTrack significantly reduces the computational overhead associated with processing the entire image. This design makes it a more efficient and faster option for real-time systems compared to high-cost global trackers like SiamDT.
+- **Relevance to Our Project:** FocusTrack’s emphasis on efficient resource utilization and maintaining high accuracy through localized tracking directly aligns with our project’s goal of delivering a low-cost and software-based real-time solution. It validates the research direction of using optimized local methods for Anti-UAV tasks.
+
+Both SiamDT and FocusTrack represent state-of-the-art methodologies for drone tracking, demonstrating that high-accuracy systems are achievable. However, the literature indicates a clear challenge: hybrid models often provide the highest accuracy but suffer from high computational cost, limiting real-time deployment.
+Therefore, our research is essential to comparatively evaluate the performance of different architectures (YOLO, Faster R-CNN, Transformer-based) against the established benchmarks (Precision, Recall, mAP) to develop a system that achieves the necessary high-accuracy detection and stable tracking (MOTA, MOTP) while maintaining real-time performance for practical security applications.
+
+---
+
+# Hardware Considerations
+
+## Comparison of Camera Sensors
+
+| **Feature** | **RGB Camera (Visible Light)** | **Thermal Camera (Infrared)** | **Hybrid System (Both)** |
+| --- | --- | --- | --- |
+| **Detection Basis** | Visual features:  <br>color, shape, texture. | Heat signature  <br>(temperature difference). | Combined:  <br>features + heat signature. |
+| **Performance in Daylight** | Excellent detail and  <br>high resolution. | Good, but lacks visual detail  <br>and context. | Optimal, providing detail  <br>and heat data. |
+| **Performance at Night/Fog** | Poor (requires active illumination). | Excellent (works in total darkness, smoke, fog). | Excellent (thermal detects, RGB adds detail if possible). |
+| **Computational Load** | High (often high-resolution data). | Lower (typically lower resolution, less complex visual data). | High, requires sensor fusion/processing of two streams. |
+| **Cost** | Low (inexpensive and widely available). | High (especially for high-resolution models). | Highest. |
+
+## Evaluating Sensor Options: Performance and Cost
+
+For effective drone detection, the choice of camera sensor involves a trade-off between cost and performance across different environmental conditions. RGB Cameras are the low-cost option, offering high-resolution, detailed images crucial for accurate object identification during daylight hours; however, their performance drops significantly in low light or fog. Conversely, Thermal Cameras are crucial for 24/7 surveillance because they detect the drone's heat signature, making them highly effective in complete darkness, smoke, or poor weather where visible light fails. Furthermore, thermal images tend to be less computationally demanding due to their lower resolution and simpler feature sets. Consequently, for mission-critical security applications, the Hybrid System using both camera types for sensor fusion is the best approach, as the thermal camera provides detection regardless of light conditions, while the RGB camera contributes the rich visual detail needed for high-accuracy classification and context during the day.
+
+---
+
+# Edge Platform Strategy: Jetson vs. Raspberry Pi
+
+| **Feature** | **NVIDIA Jetson Nano/Orin** | **Raspberry Pi 5** |
+| --- | --- | --- |
+| **Primary Focus** | AI and Deep Learning (GPU-accelerated). | General Purpose Computing (CPU-focused). |
+| **AI Performance (Inference)** | Significantly Higher (e.g., 20x to 30x faster for GPU-accelerated tasks). | Lower, relies on CPU and optional TPU accessories. |
+| **Key Hardware** | Dedicated NVIDIA GPU (CUDA cores) for parallel processing. | Broadcom CPU (A76 cores) with a general-purpose GPU. |
+| **Power Consumption** | Higher (typically 5W-10W). | Lower (typically 3W-5W under moderate load). |
+| **Cost** | High. | Low. |
+| **Software/Ecosystem** | NVIDIA JetPack, CUDA support, optimized for deep learning frameworks (PyTorch, TensorFlow). | Raspberry Pi OS, |
+
+Deploying the detection and tracking models "at the edge" requires selecting a small, powerful, and energy-efficient Single Board Computer (SBC). While the Raspberry Pi 5 is the more cost-effective option, serving well for general computing and simple tasks, it relies primarily on its CPU and lacks the necessary processing power for demanding, real-time deep learning inference. The NVIDIA Jetson platform (e.g., Nano, Orin Nano) is specifically designed for high performance edge AI and is the recommended choice for this project. Its major advantage is the dedicated NVIDIA GPU with CUDA cores, which provides significantly higher inference speeds often 20 to 30 times faster for parallel processing tasks than the Pi. This hardware acceleration is essential for achieving the real-time frame rates required by the computationally heavy object detection (YOLO, Transformer) and tracking algorithms that must process video streams efficiently for a functional security system.
+
+---
+
 ## REFERENCES
 [1]H. Zhang, X. Li, and Y. Wang, "Enhancing YOLOv8 for Small Object Detection in Traffic Scenes," arXiv preprint arXiv:2408.04786, 2024. [Online]. Available: https://arxiv.org/abs/2408.04786
 
@@ -142,3 +203,7 @@ Available:https://github.com/levan92/deep_sort_realtime
 [9]Kalman, R. E. (1960). A new approach to linear filtering and prediction problems. Journal of Basic Engineering, 82(1), 35–45. Available: https://doi.org/10.1115/1.3662552
 
 [10]Kuhn, H. W. (1955). The Hungarian method for the assignment problem. Naval Research Logistics Quarterly, 2(1–2), 83–97. Available: https://doi.org/10.1002/nav.3800020109
+
+[11]B. Huang et al., "Anti-UAV410: A Thermal Infrared Benchmark and Customized Scheme for Tracking Drones in the Wild," IEEE Trans. Pattern Anal. Mach. Intell., 2023. [Online]. Available: https://github.com/HwangBo94/Anti-UAV410
+
+[12]"Focus to learn more," arXiv preprint arXiv:2504.13604, Apr. 2025. doi: 10.48550/arXiv.2504.13604. [Online]. Available: https://arxiv.org/abs/2504.13604
