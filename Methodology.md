@@ -78,7 +78,7 @@ To determine the optimal balance between detection accuracy, temporal consistenc
 
 ### **5.1.1 Input Data Representation**
 
-The input stage acts as the interface between the raw camera feed and the deep learning model. The input module is designed to combine visual features with tracking predictions. The data fed into the backbone is a 4-channel tensor (640×512×4) composed of:
+The input stage acts as the interface between the raw camera feed and the deep learning model. The input module is designed to combine visual features with tracking predictions. The data fed into the backbone is a 4-channel tensor (640×512×4) composed of RGB + motion heatmap.
 
 This Motion Prior is derived from the Prediction Function which calculates the target's next probable coordinates. By feeding this prediction back into the input as a heatmap, our aim was to allow the Model Backbone to prioritize features in the predicted area.
 
