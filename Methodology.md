@@ -46,7 +46,7 @@ Tracks without matching detections are marked as missing and, if they remain unm
 
 ## **4\. Motion Prior**
 
-We aimed to use a tracker's previous positions to predict its next position with a prediction function and use this information to assist the model. In some approaches, we added a fourth channel containing the motion heatmap, while in other approaches, we highlighted the corresponding region in the image to achieve this.
+We aimed to use a track's previous positions to predict its next position with a prediction function and use this information to assist the model. In some approaches, we added a fourth channel containing the motion heatmap, while in other approaches, we highlighted the corresponding region in the image to achieve this.
 
 ### Normal Image
 
