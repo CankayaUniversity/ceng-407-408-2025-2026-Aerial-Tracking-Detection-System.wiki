@@ -106,9 +106,12 @@ We built this model completely from scratch. Unlike other methods, it did not st
 
 Following the custom architecture experiments, we attempted to adapt YOLO (You Only Look Once) architecture to directly accept the temporal motion information. The objective was to combine the proven inference speed and detection accuracy of YOLO with the "Motion Prior" logic.
 
-### **5.2.1 Structural Modification** Standard YOLO models are designed to process 3-channel RGB images. To integrate the motion prior without losing spatial correspondence, we modified the model's entry point:
+### **5.2.1 Structural Modification** 
 
-- **Input Tensor Expansion:** The input layer was redefined to accept a 4-channel tensor (RGB + Motion Heatmap), where the first three channels represent the RGB data and the fourth channel represents the heatmap of the predicted target location.
+Standard YOLO models are designed to process 3-channel RGB images. To integrate the motion prior without losing spatial correspondence, we modified the model's entry point:
+
+- **Input Tensor Expansion:** 
+The input layer was redefined to accept a 4-channel tensor (RGB + Motion Heatmap), where the first three channels represent the RGB data and the fourth channel represents the heatmap of the predicted target location.
 - **Backbone Adaptation:** The first convolutional layer (stem) of the YOLO backbone was structurally altered. The input channel parameter (in_channels) was increased from 3 to 4, adding a new set of learnable filters dedicated to processing the motion heatmap.
 
 ### **5.2.2 Implementation Challenges:**
