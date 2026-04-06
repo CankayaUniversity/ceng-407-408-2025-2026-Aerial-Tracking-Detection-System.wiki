@@ -47,7 +47,7 @@ To advance research in this direction, the Institute of North Electronic Equipme
 - Expanded dataset with more sequences and scenario diversity
 - Hosted primarily on ModelScopes
 
-<img width="980" height="690" alt="resim" src="https://github.com/user-attachments/assets/aa4d985f-94d9-4d3a-88c9-3f1a3d333a51" />
+<img width="980" height="690" alt="resim" src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/Dataset-sample.png" />
 
 [5]
 
