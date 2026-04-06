@@ -50,15 +50,15 @@ We aimed to use a track's previous positions to predict its next position with a
 
 ### Normal Image
 
-<img width="493" height="395" alt="resim" src="https://github.com/user-attachments/assets/406fd767-4751-4301-a89e-2c474594e86c" /> 
+<img width="493" height="395" alt="resim" src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/CENG407-Methodology-Normal%20Image.png" /> 
 
 Highlighted    
 
-<img width="489" height="392" alt="resim" src="https://github.com/user-attachments/assets/c55474be-585d-4be9-bb68-502ee0128ecf" />      
+<img width="489" height="392" alt="resim" src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/CENG407-Methodology-Highlighted%20Image.png" />      
 
 Heatmap
  
-<img width="489" height="392" alt="resim" src="https://github.com/user-attachments/assets/61ceec1a-8490-4429-92b9-90d644bc90ec" />
+<img width="489" height="392" alt="resim" src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/CENG407-Methodology-Heatmap.png" />
 
 
 
@@ -73,7 +73,7 @@ To determine the optimal balance between detection accuracy, temporal consistenc
 
 ## **5.1 Custom Hybrid 4-Channel Architecture:**
 
-<img width="611" height="581" alt="resim" src="https://github.com/user-attachments/assets/6b185cbb-18a7-45dc-8c11-8f0a7fd23a90" />
+<img width="611" height="581" alt="resim" src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/Custom%20Hybrid%204-Channel%20Architecture.png" />
 
 
 ### **5.1.1 Input Data Representation**
@@ -191,7 +191,7 @@ Therefore, this project should be considered ongoing and open to further improve
 
 ## *Demo:*
 
-![output8optimizegif](https://github.com/user-attachments/assets/2c756ce6-67b2-4aa9-880b-e53e1ca97483)
+![output8optimizegif](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/DEMO.gif)
 
 
 
