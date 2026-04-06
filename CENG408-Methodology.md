@@ -18,7 +18,7 @@ Our goal for this semester was to detect drones using Infrared (IR, 1-channel) i
 
 | RGB | Infrared|
 |----------|----------|
-| <img src="https://github.com/user-attachments/assets/2bb03d7b-faf5-4442-8926-84ae85e625d0" width="400"/> | <img src="https://github.com/user-attachments/assets/096b73d5-f94c-4739-a0b8-16037c725cfc" width="400"/> |
+| <img src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/CENG408-Methodology-RGB.png" width="400"/> | <img src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/CENG408-Methodology-Infrared.png" width="400"/> |
 
 
 We couldn't directly apply our previous methods because they were designed for 3-channel images, while IR images are single-channel. Since the system expects 3-channel input, we replicated the 1-channel image across all three channels.
@@ -74,7 +74,7 @@ Because of the low precision, we decided not to use histogram equalization.
 
 | Without CLAHE | With CLAHE |
 |---------|---------|
-| ![](https://github.com/user-attachments/assets/b9c9a89f-c7d1-45de-b838-9c4d8c5250a4) | ![](https://github.com/user-attachments/assets/3633893a-c909-44c1-b4dd-a62bbec78d6c) |
+| ![](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/CENG408-Methodology-Without%20CLAHE.png) | ![](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/CENG408-Methodology-WithCLAHE.png) |
 
 ---
 
