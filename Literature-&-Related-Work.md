@@ -25,7 +25,7 @@ The detection phases will be evaluated using key metrics such as **Precision**, 
 
 YOLO-based models use a CNN backbone to extract local features from the image. These features are then combined in the neck, and the head produces bounding box predictions in a single step. Non-maximum suppression (NMS) removes duplicate boxes[1][2].
 
-![drones-08-00680-g026-550](https://github.com/user-attachments/assets/7628b939-d72b-4d20-8571-14fe035f76b7) <img width="560" height="300" alt="resim" src="https://github.com/user-attachments/assets/ee8b43dd-17c2-47f2-8172-8f902e1576c7" />
+![drones-08-00680-g026-550](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/Literature-Related%20Work%20YOLO1.jpg) <img width="560" height="300" alt="resim" src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/Literature-Related%20Work%20YOLO2.png" />
 
 
 _Figure 1:_ Concurrent detection of two drones with YOLOv9.
@@ -40,7 +40,7 @@ _Figure 2:_ The basic YOLOv4 Deep Learning Network Architecture.
 
 Faster R-CNN also relies on CNN structures in both the backbone and neck. However, its main difference appears in the head. The head works in two stages: first, the Region Proposal Network (RPN) generates possible object regions, and then a second head classifies these regions and refines their bounding boxes. This two-stage approach usually provides higher accuracy but takes more computation time[3].
 
-<img width="808" height="327" alt="resim" src="https://github.com/user-attachments/assets/cb9f1dbf-3049-43a9-a4df-782598771311" />
+<img width="808" height="327" alt="resim" src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/Literature-Related%20Work%20Faster%20R-CNN.png" />
 
 _Figure 3:_ Faster R-CNN
 
@@ -51,7 +51,7 @@ _Figure 3:_ Faster R-CNN
 
 Transformer-based models work in a different way. Instead of focusing mainly on local features, transformers try to understand the global context of the entire image. They use attention mechanisms to capture long-range relationships, and the feature maps are combined and processed to make final predictions. Although transformers offer strong global feature learning, they require significantly more computational power[4].
 
-<img width="489" height="488" alt="resim" src="https://github.com/user-attachments/assets/b86c7cb0-559a-431a-b949-5387e024d4cb" />
+<img width="489" height="488" alt="resim" src="https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Aerial-Tracking-Detection-System/blob/main/Images/Literature-Related%20Work%20Transformer-based.png" />
 
 _Figure 4:_ Transformer-based Model
 
