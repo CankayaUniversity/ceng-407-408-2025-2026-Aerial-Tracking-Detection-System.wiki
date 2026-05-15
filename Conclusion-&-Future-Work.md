@@ -53,7 +53,7 @@ Currently, the system operates on a single visual feed. In the future, we plan t
 Although our pipeline is highly efficient, further hardware-specific optimizations can be applied. We aim to explore INT8 quantization for TensorRT engines and utilize dedicated Deep Learning Accelerators (DLA) found on modern edge devices such as NVIDIA Jetson AGX Orin. This would maximize frame rate while significantly reducing total power consumption (Watts).
 
 **Alternative Prediction Functions:**  
-The dynamic weighted regression effectively guides the Expert model, but we plan to explore alternative lightweight mathematical models. For instance, an adaptive regression scheme where the $k$ value dynamically changes based on the target’s estimated velocity could further improve IoU performance beyond 0.35, especially for highly unpredictable targets.
+The dynamic weighted regression effectively guides the Expert model, but we plan to explore alternative lightweight mathematical models. We can try to further improve IoU performance beyond 0.35.
 
 **Multi-Modal Sensor Fusion (Radar/LiDAR):**  
 To overcome limitations under severe visual occlusion, future iterations will focus on sensor fusion. By integrating radar or LiDAR inputs alongside EO/IR camera feeds, the initial detection phase could become significantly more robust against fog, extreme weather conditions, and camouflage, enabling a truly all-weather tracking system.
